@@ -112,7 +112,9 @@
 				e.preventDefault();
 				this.form.validateFields((err, values) => {
 					if ( !err ) {
-						console.log('Received values of form: ', values) ;
+						console.log('Received values of form: ', values);
+						this.$message.success('注册成功！请登录');
+						this.$router.push('/sign-in');
 					}
 				});
 			},

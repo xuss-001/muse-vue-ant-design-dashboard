@@ -51,7 +51,7 @@ let routes = [
 		component: () => import('../views/RTL.vue'),
 	},
 	{
-		path: '/Profile',
+		path: '/profile',
 		name: 'Profile',
 		layout: "dashboard",
 		meta: {
