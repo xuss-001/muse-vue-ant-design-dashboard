@@ -160,11 +160,7 @@
 				default: "light",
 			},
 		},
-		data() {
-			return {
-				// sidebarCollapsedModel: this.sidebarCollapsed,
-			}
-		},
+
 	})
 
 </script>
