@@ -92,53 +92,11 @@
 
 <script>
 
-	// Bar chart for "Active Users" card.
-	import CardBarChart from '../components/Cards/CardBarChart' ;
+	import dashboardMixin from '../mixins/dashboardMixin';
 
-	// Line chart for "Sales Overview" card.
-	import CardLineChart from '../components/Cards/CardLineChart' ;
-
-	// Counter Widgets
-	import WidgetCounter from '../components/Widgets/WidgetCounter' ;
-
-	// "Projects" table component.
-	import CardProjectTable from '../components/Cards/CardProjectTable' ;
-
-	// "Projects" table component.
-	import CardOrderHistory from '../components/Cards/CardOrderHistory' ;
-
-	// Information Card 1.
-	import CardInfo from '../components/Cards/CardInfo' ;
-
-	// Information Card 2.
-	import CardInfo2 from '../components/Cards/CardInfo2' ;
-
-	import { stats, tableColumns, tableData } from '../data/dashboardData';
-
-	export default ({
-		components: {
-			CardBarChart,
-			CardLineChart,
-			WidgetCounter,
-			CardProjectTable,
-			CardOrderHistory,
-			CardInfo,
-			CardInfo2,
-		},
-		data() {
-			return {
-
-				// Associating table data with its corresponding property.
-				tableData,
-
-				// Associating table columns with its corresponding property.
-				tableColumns,
-
-				// Counter Widgets Stats
-				stats,
-			}
-		},
-	})
+	export default {
+		mixins: [dashboardMixin],
+	}
 
 </script>
 
