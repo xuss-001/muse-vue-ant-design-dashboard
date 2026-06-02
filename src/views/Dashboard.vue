@@ -198,6 +198,7 @@
 			members: [ "images/face-1.jpg", "images/face-4.jpg", "images/face-2.jpg", "images/face-3.jpg", ],
 			budget: '$14,000',
 			completion: 60,
+			type: 'stores',
 		},
 		{
 			key: '2',
@@ -208,6 +209,7 @@
 			members: [ "images/face-4.jpg", "images/face-3.jpg", ],
 			budget: '$3,000',
 			completion: 10,
+			type: 'online',
 		},
 		{
 			key: '3',
@@ -222,6 +224,7 @@
 				status: 'success',
 				value: 100,
 			},
+			type: 'online',
 		},
 		{
 			key: '4',
@@ -236,6 +239,7 @@
 				status: 'success',
 				value: 100,
 			},
+			type: 'online',
 		},
 		{
 			key: '5',
@@ -246,6 +250,7 @@
 			members: [ "images/face-1.jpg", "images/face-4.jpg", "images/face-2.jpg", "images/face-3.jpg", ],
 			budget: '$4,000',
 			completion: 80,
+			type: 'online',
 		},
 		{
 			key: '6',
@@ -260,6 +265,7 @@
 				status: 'exception',
 				value: 100,
 			},
+			type: 'stores',
 		},
 	];
 

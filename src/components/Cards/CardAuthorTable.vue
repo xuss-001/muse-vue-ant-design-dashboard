@@ -15,7 +15,7 @@
 				</a-col>
 			</a-row>
 		</template>
-		<a-table :columns="columns" :data-source="data" :pagination="false">
+		<a-table :columns="columns" :data-source="filteredData" :pagination="false">
 
 			<template slot="author" slot-scope="author">
 				<div class="table-avatar-info">
@@ -70,6 +70,14 @@
 				// Active button for the "Authors" table's card header radio button group.
 				authorsHeaderBtns: 'all',
 			}
+		},
+		computed: {
+			filteredData() {
+				if (this.authorsHeaderBtns === 'all') {
+					return this.data;
+				}
+				return this.data.filter(item => item.status === 1);
+			},
 		},
 	})
 

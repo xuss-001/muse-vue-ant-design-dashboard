@@ -213,6 +213,7 @@
 			status: "working",
 			budget: '$14,000',
 			completion: 60,
+			type: 'online',
 		},
 		{
 			key: '2',
@@ -223,6 +224,7 @@
 			status: "working",
 			budget: '$3,000',
 			completion: 10,
+			type: 'online',
 		},
 		{
 			key: '3',
@@ -236,6 +238,7 @@
 				status: 'success',
 				value: 100,
 			},
+			type: 'online',
 		},
 		{
 			key: '4',
@@ -249,6 +252,7 @@
 				status: 'exception',
 				value: 50,
 			},
+			type: 'stores',
 		},
 		{
 			key: '5',
@@ -259,6 +263,7 @@
 			status: "working",
 			budget: '$4,000',
 			completion: 80,
+			type: 'online',
 		},
 		{
 			key: '6',
@@ -272,6 +277,7 @@
 				status: 'exception',
 				value: 0,
 			},
+			type: 'stores',
 		},
 	];
 

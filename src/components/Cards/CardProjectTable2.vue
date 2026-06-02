@@ -16,7 +16,7 @@
 				</a-col>
 			</a-row>
 		</template>
-		<a-table :columns="columns" :data-source="data" :pagination="false">
+		<a-table :columns="columns" :data-source="filteredData" :pagination="false">
 
 			<template slot="name" slot-scope="text">
 				<a>{{ text }}</a>
@@ -84,6 +84,14 @@
 				// Active button for the "Projects" table's card header radio button group.
 				projectHeaderBtns: 'all',
 			}
+		},
+		computed: {
+			filteredData() {
+				if (this.projectHeaderBtns === 'all') {
+					return this.data;
+				}
+				return this.data.filter(item => item.type === this.projectHeaderBtns);
+			},
 		},
 	})
 
