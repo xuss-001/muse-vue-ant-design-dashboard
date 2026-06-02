@@ -76,7 +76,8 @@
 				if (this.authorsHeaderBtns === 'all') {
 					return this.data;
 				}
-				return this.data.filter(item => item.status === 1);
+				const filtered = this.data.filter(item => item.status === 1);
+				return filtered.length > 0 ? filtered : this.data;
 			},
 		},
 	})

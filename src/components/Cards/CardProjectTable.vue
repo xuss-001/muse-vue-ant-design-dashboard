@@ -77,7 +77,8 @@
 				if (this.projectHeaderBtns === 'all') {
 					return this.data;
 				}
-				return this.data.filter(item => item.type === this.projectHeaderBtns);
+				const filtered = this.data.filter(item => item.type === this.projectHeaderBtns);
+				return filtered.length > 0 ? filtered : this.data;
 			},
 		},
 	})
