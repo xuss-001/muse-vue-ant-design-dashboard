@@ -113,6 +113,7 @@
 				this.form.validateFields((err, values) => {
 					if ( !err ) {
 						this.$message.success('Sign up successful');
+						this.$router.push('/sign-in');
 					}
 				});
 			},

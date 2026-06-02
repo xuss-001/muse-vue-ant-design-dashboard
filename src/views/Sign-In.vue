@@ -36,8 +36,11 @@
 						]" type="password" placeholder="Password" />
 					</a-form-item>
 					<a-form-item class="mb-10">
-    					<a-switch v-model="rememberMe" /> Remember Me
-					</a-form-item>
+    					<a-switch v-decorator="[
+						'remember',
+						{ valuePropName: 'checked', initialValue: true },
+						]" /> Remember Me
+				</a-form-item>
 					<a-form-item>
 						<a-button type="primary" block html-type="submit" class="login-form-button">
 							SIGN IN
@@ -46,7 +49,7 @@
 				</a-form>
 				<!-- / Sign In Form -->
 
-				<p class="font-semibold text-muted">Don't have an account? <router-link to="/sign-in" class="font-bold text-dark">Sign Up</router-link></p>
+				<p class="font-semibold text-muted">Don't have an account? <router-link to="/sign-up" class="font-bold text-dark">Sign Up</router-link></p>
 			</a-col>
 			<!-- / Sign In Form Column -->
 
@@ -66,8 +69,6 @@
 	export default ({
 		data() {
 			return {
-				// Binded model property for "Sign In Form" switch button for "Remember Me" .
-				rememberMe: true,
 			}
 		},
 		beforeCreate() {
@@ -81,6 +82,7 @@
 				this.form.validateFields((err, values) => {
 					if ( !err ) {
 						this.$message.success('Sign in successful');
+						this.$router.push('/dashboard');
 					}
 				});
 			},
