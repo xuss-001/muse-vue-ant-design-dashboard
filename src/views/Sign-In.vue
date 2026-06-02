@@ -15,7 +15,7 @@
 
 				<!-- Sign In Form -->
 				<a-form
-					id="components-form-demo-normal-login"
+					id="sign-in-form"
 					:form="form"
 					class="login-form"
 					@submit="handleSubmit"
@@ -25,14 +25,14 @@
 						<a-input 
 						v-decorator="[
 						'email',
-						{ rules: [{ required: true, message: 'Please input your email!' }] },
+						{ rules: [{ required: true, message: 'Please input your email!' }, { type: 'email', message: 'Please enter a valid email address!' }] },
 						]" placeholder="Email" />
 					</a-form-item>
 					<a-form-item class="mb-5" label="Password" :colon="false">
 						<a-input
 						v-decorator="[
 						'password',
-						{ rules: [{ required: true, message: 'Please input your password!' }] },
+						{ rules: [{ required: true, message: 'Please input your password!' }, { min: 6, message: 'Password must be at least 6 characters!' }] },
 						]" type="password" placeholder="Password" />
 					</a-form-item>
 					<a-form-item class="mb-10">
@@ -72,7 +72,7 @@
 		},
 		beforeCreate() {
 			// Creates the form and adds to it component's "form" property.
-			this.form = this.$form.createForm(this, { name: 'normal_login' });
+			this.form = this.$form.createForm(this, { name: 'sign_in_form' });
 		},
 		methods: {
 			// Handles input validation after submission.
@@ -80,7 +80,7 @@
 				e.preventDefault();
 				this.form.validateFields((err, values) => {
 					if ( !err ) {
-						console.log('Received values of form: ', values) ;
+						this.$message.success('Sign in successful');
 					}
 				});
 			},

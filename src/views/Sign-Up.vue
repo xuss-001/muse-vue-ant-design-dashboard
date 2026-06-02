@@ -33,7 +33,7 @@
 			</div>
 			<p class="text-center my-25 font-semibold text-muted">Or</p>
 			<a-form
-				id="components-form-demo-normal-login"
+				id="sign-up-form"
 				:form="form"
 				class="login-form"
 				@submit="handleSubmit"
@@ -52,7 +52,7 @@
 					<a-input
 						v-decorator="[
 						'email',
-						{ rules: [{ required: true, message: 'Please input your email!' }] },
+						{ rules: [{ required: true, message: 'Please input your email!' }, { type: 'email', message: 'Please enter a valid email address!' }] },
 						]"
 						placeholder="Email"
 					>
@@ -62,7 +62,7 @@
 					<a-input
 						v-decorator="[
 						'password',
-						{ rules: [{ required: true, message: 'Please input your Password!' }] },
+						{ rules: [{ required: true, message: 'Please input your Password!' }, { min: 6, message: 'Password must be at least 6 characters!' }] },
 						]"
 						type="password"
 						placeholder="Password"
@@ -72,7 +72,7 @@
 				<a-form-item class="mb-10">
 					<a-checkbox
 						v-decorator="[
-						'remember',
+						'agreement',
 						{
 							valuePropName: 'checked',
 							initialValue: true,
@@ -104,7 +104,7 @@
 		},
 		beforeCreate() {
 			// Creates the form and adds to it component's "form" property.
-			this.form = this.$form.createForm(this, { name: 'normal_login' });
+			this.form = this.$form.createForm(this, { name: 'sign_up_form' });
 		},
 		methods: {
 			// Handles input validation after submission.
@@ -112,7 +112,7 @@
 				e.preventDefault();
 				this.form.validateFields((err, values) => {
 					if ( !err ) {
-						console.log('Received values of form: ', values) ;
+						this.$message.success('Sign up successful');
 					}
 				});
 			},
